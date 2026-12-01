@@ -1,5 +1,72 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Moon Phase Anniversary</title><style>*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;background:#05061a;font-family:system-ui,sans-serif;color:#ffe4ef}canvas{position:fixed;inset:0}.brand{position:fixed;left:18px;top:12px;font-weight:800;letter-spacing:3px;color:#fff;z-index:3}h1{position:fixed;top:44px;left:0;right:0;text-align:center;font-size:clamp(18px,3.2vw,30px);z-index:3;text-shadow:0 0 14px #e8e4ff}#ui{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);width:min(620px,94%);background:#000a;border:1px solid #e8e4ff;border-radius:14px;padding:12px;z-index:3}#ui input{width:100%;margin:4px 0;padding:8px;border-radius:8px;border:1px solid #e8e4ff;background:#0008;color:#fff}#out{font-family:monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;color:#e8e4ff;max-height:30vh;overflow:auto}#hint{font-size:12px;color:#caa}.credit{position:fixed;left:18px;bottom:6px;font-size:11px;color:#a98;z-index:3}</style></head><body><div class=brand>AMER KARIM</div><h1>Moon Phase Anniversary</h1><canvas id=c></canvas><div id=ui><div id=hint>Type a date as YYYY-MM-DD to see the moon that night.</div><input id=i1 placeholder="YYYY-MM-DD"><input id=i2 placeholder="" style="display:none"><div id=out></div></div><div class=credit>Finds the moon phase on any special date and how lit the moon was. Runs forever, state saved. Same algorithm as the Python/C++/Go/Java/JS code in the repo.</div>
-<script>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Moon Phase Anniversary</title><style>*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;background:#05061a;font-family:system-ui,sans-serif;color:#ffe4ef}canvas{position:fixed;inset:0}.brand{position:fixed;left:18px;top:12px;font-weight:800;letter-spacing:3px;color:#fff;z-index:3}h1{position:fixed;top:44px;left:0;right:0;text-align:center;font-size:clamp(18px,3.2vw,30px);z-index:3;text-shadow:0 0 14px #e8e4ff}#ui{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);width:min(620px,94%);background:#000a;border:1px solid #e8e4ff;border-radius:14px;padding:12px;z-index:3}#ui input{width:100%;margin:4px 0;padding:8px;border-radius:8px;border:1px solid #e8e4ff;background:#0008;color:#fff}#out{font-family:monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;color:#e8e4ff;max-height:30vh;overflow:auto}#hint{font-size:12px;color:#caa}.credit{position:fixed;left:18px;bottom:6px;font-size:11px;color:#a98;z-index:3}</style><style id=up>html{scroll-behavior:smooth}body{height:auto!important;overflow:auto!important;font-family:Tahoma,system-ui,sans-serif}
+body>h1{display:none}h1{position:static!important;margin:0}canvas{position:fixed;inset:0;z-index:0;opacity:.55}
+nav.top{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:#000c;backdrop-filter:blur(6px);border-bottom:1px solid #cfd8ff}
+nav.top b{letter-spacing:3px;color:#fff}nav.top a{color:#cfd8ff;text-decoration:none;font-size:14px}nav.top button{margin-inline-start:auto;background:none;border:1px solid #cfd8ff;color:#cfd8ff;border-radius:8px;padding:3px 10px;cursor:pointer}
+.brand{display:none}main{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:20px 16px 60px;direction:rtl;line-height:1.95}
+section{background:#000a;border:1px solid #ffffff22;border-radius:16px;padding:22px;margin:22px 0}
+section h2{color:#cfd8ff;margin-bottom:10px;font-size:22px}section h3{margin:14px 0 6px;color:#fff;font-size:17px}
+.hero{text-align:center;padding:50px 10px}.hero h1{font-size:clamp(26px,6vw,46px);text-shadow:0 0 18px #cfd8ff}.hero p{max-width:640px;margin:12px auto}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.stats div{border:1px solid #cfd8ff;border-radius:12px;padding:8px 16px;text-align:center}.stats b{display:block;font-size:24px;color:#cfd8ff}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}td,th{border:1px solid #ffffff33;padding:6px 8px;text-align:center}th{color:#cfd8ff}
+details{border-top:1px solid #ffffff22;padding:8px 0}summary{cursor:pointer;color:#fff;font-weight:700}
+pre.code{direction:ltr;text-align:left;background:#000c;padding:12px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.5;max-height:340px}
+#lab #ui{position:static!important;transform:none!important;width:100%!important;background:#0008}#lab{direction:ltr}
+.credit{position:static!important;text-align:center;padding:20px;color:#fff!important;font-size:13px!important;direction:ltr}.credit:before{content:"AMER KARIM \00b7  ";font-weight:800;letter-spacing:3px}
+body.light{background:#fff7fa!important;color:#222!important}body.light section{background:#fffe;color:#222}body.light h3,body.light summary,body.light nav.top b{color:#111}body.light nav.top{background:#fffd}</style></head><body><nav class=top><b>AMER KARIM</b><a href="#story">الفكرة</a><a href="#how">طريقة الحساب</a><a href="#accuracy">دقة النتيجة</a><a href="#use">فين بنستخدمه؟</a><a href="#faq">أسئلة شائعة</a><a href="#lab">Lab</a><a href="#code">Code</a><button onclick="document.body.classList.toggle('light');localStorage.ak_theme=document.body.className">&#9788;</button></nav><main><section class=hero><h1>قمر ذكرى الأيام: القمر كان إزاي في اليوم ده؟</h1><p>اكتب أي تاريخ وهتعرف القمر كان في أي طور ونسبة الإضاءة تقريبًا. الحساب بالأيام الصحيحة بدون مكتبات فلك.</p><div class=stats><div><b>29.53</b>يوم في الشهر القمري</div><div><b>8</b>أطوار</div><div><b>2000-01-06</b>محاق مرجعي</div></div></section><div class=brand>AMER KARIM</div><h1>Moon Phase Anniversary</h1><canvas id=c></canvas><div id=ui><div id=hint>Type a date as YYYY-MM-DD to see the moon that night.</div><input id=i1 placeholder="YYYY-MM-DD"><input id=i2 placeholder="" style="display:none"><div id=out></div></div><div class=credit>Finds the moon phase on any special date and how lit the moon was. Runs forever, state saved. Same algorithm as the Python/C++/Go/Java/JS code in the repo.</div>
+<section id="story"><h2>الفكرة</h2><p>القمر بيمر بدورة كاملة كل حوالي 29.53 يوم، وده اسمه الشهر الاقتراني (synodic month). لو عرفنا تاريخ محاق قديم، نقدر نحسب عمر القمر في أي يوم تاني بأنه باقي قسمة عدد الأيام على طول الشهر.</p></section><section id="how"><h2>طريقة الحساب</h2><ol><li>نحوّل التاريخ لرقم يوم مدني.</li><li>نطرح منه رقم يوم المحاق المرجعي (6 يناير 2000).</li><li>نحسب الباقي على 2953 (الشهر بالمئويات) عشان نشتغل بأعداد صحيحة.</li><li>العمر بيحدد واحد من 8 أطوار، ونسبة الإضاءة بتتحسب بتقريب بسيط من العمر.</li></ol><table><tr><th>عمر القمر (يوم)</th><th>الطور</th></tr><tr><td>0</td><td>محاق</td></tr><tr><td>حوالي 7.4</td><td>تربيع أول</td></tr><tr><td>حوالي 14.8</td><td>بدر</td></tr><tr><td>حوالي 22.1</td><td>تربيع أخير</td></tr></table></section><section id="accuracy"><h2>دقة النتيجة</h2><p>الشهر الحقيقي بيتغير بحوالي ±7 ساعات من دورة لدورة بسبب مدار القمر، فالنتيجة تقريبية بحدود يوم. لو عايز دقة الدقيقة محتاج نموذج فلكي كامل.</p></section><section id="use"><h2>فين بنستخدمه؟</h2><ul><li>التقويم الهجري بيعتمد على رؤية الهلال، يعني على نفس الدورة.</li><li>المد والجزر مرتبط بطور القمر.</li><li>المصورين بيخططوا ليلة البدر.</li></ul></section><section id="faq"><h2>أسئلة شائعة</h2><details><summary>ليه التاريخ المرجعي 2000-01-06؟</summary><p>كان فيه محاق في اليوم ده، ونستخدمه نقطة بداية لحساب العمر.</p></details></section><section id=lab><h2>Lab</h2><div id=labhost></div></section><section id=code><h2>Code in 5 languages</h2><p>The same algorithm is in <code>code/</code> as Python, C++, Go, Java and JavaScript. A GitHub Action runs all five and checks that the output is identical.</p><pre class=code># Moon Phase Anniversary. Author: Amer Karim
+def dfc(y: int, m: int, d: int) -&gt; int:
+    if m &lt;= 2:
+        y = y - 1
+    era = y // 400
+    yoe = y - era * 400
+    mp = 9
+    if m &gt; 2:
+        mp = m - 3
+    else:
+        mp = m + 9
+    doy = (153 * mp + 2) // 5 + d - 1
+    doe = yoe * 365 + yoe // 4 - yoe // 100 + doy
+    return era * 146097 + doe - 719468
+
+def age(y: int, m: int, d: int) -&gt; int:
+    n = dfc(y, m, d) - dfc(2000, 1, 6)
+    return ((n * 100000) % 2953059 + 2953059) % 2953059
+
+def phase(a: int) -&gt; str:
+    q = a * 8 // 2953059
+    if q == 0:
+        return &quot;New moon&quot;
+    if q == 1:
+        return &quot;Waxing crescent&quot;
+    if q == 2:
+        return &quot;First quarter&quot;
+    if q == 3:
+        return &quot;Waxing gibbous&quot;
+    if q == 4:
+        return &quot;Full moon&quot;
+    if q == 5:
+        return &quot;Waning gibbous&quot;
+    if q == 6:
+        return &quot;Last quarter&quot;
+    return &quot;Waning crescent&quot;
+
+def lit(a: int) -&gt; int:
+    h = 1476530
+    d = a - h
+    if d &lt; 0:
+        d = 0 - d
+    return 100 - d * 100 // h
+
+def main():
+    a = age(2024, 2, 14)
+    print(phase(a) + &quot; &quot; + str(lit(a)) + &quot;% lit, age &quot; + str(a // 100000) + &quot; days&quot;)
+    a = age(2023, 6, 21)
+    print(phase(a) + &quot; &quot; + str(lit(a)) + &quot;% lit, age &quot; + str(a // 100000) + &quot; days&quot;)
+
+main()
+</pre></section><section id=out2><h2>Verified output</h2><p>Output of <code>python3 code/algo.py</code>. The C++, Go, Java and JavaScript versions print exactly the same text, and the GitHub Action checks that on every push.</p><pre class=code>Waxing crescent 34% lit, age 4 days
+New moon 22% lit, age 3 days
+</pre></section></main><script>
 function dfc(y, m, d) {
   if ((m <= 2)) {
     y = (y - 1);
@@ -69,4 +136,4 @@ document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!pau
 function F(){if(paused)return;T++;try{frame()}catch(e){}requestAnimationFrame(F)}
 if(Q.get('warm'))for(let i=0;i<+Q.get('warm');i++){T++;try{frame()}catch(e){}}
 F();
-</script></body></html>
+var u=document.getElementById('ui');if(u)document.getElementById('labhost').appendChild(u);if((localStorage.ak_theme||'').indexOf('light')>=0)document.body.classList.add('light');</script></body></html>
